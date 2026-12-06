@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khmer Focus — UX Matrix to UI Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0f2942;
+        --teal: #0b6e7d;
+        --cyan: #1896a6;
+        --mist: #eaf6f9;
+        --mist-deep: #d7eef4;
+        --gold: #e7b84d;
+        --gold-soft: #fef0cc;
+        --muted: #4b677d;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #cbdce4;
+        font-family: 'Inter', 'Kantumruy Pro', 'Segoe UI', sans-serif;
+        color: var(--navy);
+      }
+
+      .presenter-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 24px;
+        background: rgba(15, 41, 66, 0.94);
+        color: #fff;
+        backdrop-filter: blur(8px);
+        font-size: 13px;
+      }
+
+      .presenter-bar .brand {
+        font-weight: 700;
+      }
+
+      .presenter-bar .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .presenter-bar button {
+        border: 0;
+        border-radius: 999px;
+        padding: 7px 15px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        background: #1a4166;
+        color: #fff;
+      }
+
+      .presenter-bar button.primary {
+        background: linear-gradient(90deg, #0b6e7d, #1896a6);
+      }
+
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        padding: 28px 16px 60px;
+      }
+
+      .slide {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        background: linear-gradient(160deg, #f5fbfd 0%, #e7f5f9 60%, #d8eef4 100%);
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(15, 41, 66, 0.18);
+        border-radius: 6px;
+        flex-shrink: 0;
+      }
+
+      .slide-dark {
+        background: linear-gradient(135deg, #0c2338 0%, #0f2942 48%, #0b6e7d 100%);
+        color: #ffffff;
+      }
+
+      .decor-angkor {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 230px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .decor-lotus-bl {
+        position: absolute;
+        left: -18px;
+        bottom: -14px;
+        width: 240px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.78;
+      }
+
+      .decor-lotus-br {
+        position: absolute;
+        right: -18px;
+        bottom: -14px;
+        width: 240px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.72;
+      }
+
+      .decor-lotus-tr {
+        position: absolute;
+        right: -18px;
+        top: -14px;
+        width: 210px;
+        transform: rotate(180deg);
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.48;
+      }
+
+      .slide-inner {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+      }
+
+      .kbach-center {
+        display: block;
+        margin: 8px auto 0;
+        width: 340px;
+        height: 26px;
+      }
+
+      .slide-num {
+        position: absolute;
+        right: 36px;
+        bottom: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #5c7b92;
+        letter-spacing: 0.05em;
+      }
+
+      .slide-dark .slide-num {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* ---------------- SLIDE 1: COVER (DARK ANGKOR TEAL SPLIT) ---------------- */
+      .cover-top-bar {
+        position: absolute;
+        top: 28px;
+        left: 56px;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 10px 22px 10px 14px;
+        border-radius: 16px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      }
+
+      .cover-uni h2 {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 15.5px;
+        font-weight: 800;
+        color: #0f2942;
+      }
+
+      .cover-uni p {
+        margin: 2px 0 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #0b6e7d;
+      }
+
+      .cover-left {
+        position: absolute;
+        left: 60px;
+        top: 175px;
+        width: 590px;
+      }
+
+      .cover-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(231, 184, 77, 0.18);
+        border: 1px solid rgba(231, 184, 77, 0.55);
+        color: #fde68a;
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .cover-title {
+        margin: 18px 0 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.03;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .cover-title span {
+        color: #6ce0ee;
+      }
+
+      .cover-sub {
+        margin: 16px 0 0;
+        font-size: 19px;
+        line-height: 1.5;
+        color: rgba(234, 246, 249, 0.88);
+        max-width: 540px;
+      }
+
+      .cover-lecturer {
+        margin-top: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(90deg, #e7b84d, #f5cf76);
+        color: #0f2942;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 15.5px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      }
+
+      .cover-meta {
+        position: absolute;
+        left: 60px;
+        bottom: 42px;
+        display: flex;
+        gap: 56px;
+      }
+
+      .meta-card {
+        border-left: 3px solid #4ab4c2;
+        padding-left: 14px;
+      }
+
+      .meta-card .lbl {
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(234, 246, 249, 0.72);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .meta-card .val {
+        margin-top: 3px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .cover-right-panel {
+        position: absolute;
+        right: 54px;
+        top: 68px;
+        width: 520px;
+        height: 584px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 28px 60px rgba(4, 18, 32, 0.35);
+        padding: 22px 22px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: var(--navy);
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .panel-title-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #eaf6f9;
+        color: #0b6e7d;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 12.5px;
+        font-weight: 800;
+      }
+
+      .panel-lang {
+        background: #0f2942;
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      .panel-img-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #eff8fb 0%, #ddf0f5 100%);
+        border-radius: 16px;
+        padding: 14px;
+        margin: 14px 0;
+      }
+
+      .panel-img-wrap img {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      .panel-tags {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .panel-tag {
+        background: #f3fafc;
+        border: 1px solid #d2ebf1;
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #0f2942;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .panel-tag::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #0b6e7d;
+        flex-shrink: 0;
+      }
+
+      /* ---------------- SLIDE 2: CONTENT (3 BENTO CARDS) ---------------- */
+      .header-block {
+        padding-top: 52px;
+        text-align: center;
+      }
+
+      .section-kicker {
+        display: inline-block;
+        background: #d8eff4;
+        color: #0b6e7d;
+        border-radius: 999px;
+        padding: 5px 16px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .page-title {
+        margin: 10px 0 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+
+      .page-sub {
+        margin: 6px 0 0;
+        font-size: 15.5px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .agenda-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        padding: 46px 76px 0;
+      }
+
+      .agenda-card {
+        background: rgba(255, 255, 255, 0.94);
+        border: 1.5px solid #cbe6ed;
+        border-top: 6px solid #0b6e7d;
+        border-radius: 20px;
+        padding: 32px 26px;
+        box-shadow: 0 14px 34px rgba(15, 41, 66, 0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 310px;
+      }
+
+      .agenda-card.accent-gold { border-top-color: #d48e15; }
+      .agenda-card.accent-cyan { border-top-color: #1896a6; }
+
+      .agenda-num {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 44px;
+        font-weight: 800;
+        color: #bce0e8;
+        line-height: 1;
+      }
+
+      .agenda-card h3 {
+        margin: 18px 0 10px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+
+      .agenda-card p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .agenda-pill {
+        margin-top: 22px;
+        align-self: flex-start;
+        background: #eaf6f9;
+        color: #0b6e7d;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* ---------------- SLIDE 3: INTRODUCTION ---------------- */
+      .intro-grid {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 30px 64px 0;
+        gap: 40px;
+      }
+
+      .intro-left {
+        width: 590px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .strategy-card {
+        background: rgba(255, 255, 255, 0.94);
+        border: 1.5px solid #cde7ee;
+        border-radius: 16px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 8px 20px rgba(15, 41, 66, 0.06);
+      }
+
+      .strategy-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: #0b6e7d;
+        color: #fff;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .strategy-card h4 {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .strategy-card p {
+        margin: 3px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .cta-link-btn {
+        margin-top: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        align-self: flex-start;
+        background: linear-gradient(90deg, #0b6e7d, #1896a6);
+        color: #ffffff;
+        padding: 13px 28px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 10px 22px rgba(11, 110, 125, 0.25);
+      }
+
+      .intro-right-card {
+        width: 520px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 2px solid #9bd4df;
+        border-radius: 22px;
+        padding: 20px;
+        box-shadow: 0 18px 40px rgba(15, 41, 66, 0.11);
+      }
+
+      .intro-right-card img {
+        width: 100%;
+        border-radius: 12px;
+      }
+
+      .flow-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .flow-step {
+        background: #eaf6f9;
+        border-radius: 10px;
+        padding: 8px 6px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: #0f2942;
+      }
+
+      .flow-step small {
+        display: block;
+        margin-top: 2px;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #0b6e7d;
+      }
+
+      /* ---------------- SLIDE 4: UX MATRIX ---------------- */
+      .matrix-grid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 60px 0;
+        gap: 32px;
+      }
+
+      .matrix-frame {
+        width: 650px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 2px solid #9bd4df;
+        border-radius: 20px;
+        padding: 14px;
+        box-shadow: 0 16px 38px rgba(15, 41, 66, 0.12);
+      }
+
+      .matrix-frame img {
+        width: 100%;
+        height: 446px;
+        object-fit: contain;
+        border-radius: 12px;
+        background: #fff6dc;
+      }
+
+      .matrix-caption {
+        text-align: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: #0b6e7d;
+        padding-top: 8px;
+      }
+
+      .matrix-cards {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .mx-card {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1.5px solid #cde7ee;
+        border-left: 6px solid #0b6e7d;
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: 0 8px 20px rgba(15, 41, 66, 0.06);
+      }
+
+      .mx-card.q-donow { border-left-color: #2196f3; }
+      .mx-card.q-future { border-left-color: #f59e0b; }
+      .mx-card.q-survival { border-left-color: #22c55e; }
+      .mx-card.q-avoid { border-left-color: #ef4444; }
+
+      .mx-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        margin-bottom: 4px;
+      }
+
+      .q-donow .mx-tag { background: #e0f2fe; color: #0369a1; }
+      .q-future .mx-tag { background: #fef3c7; color: #b45309; }
+      .q-survival .mx-tag { background: #dcfce7; color: #15803d; }
+      .q-avoid .mx-tag { background: #fee2e2; color: #b91c1c; }
+
+      .mx-card h4 {
+        margin: 0 0 3px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #0f2942;
+      }
+
+      .mx-card p {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.42;
+        color: var(--muted);
+      }
+
+      /* ---------------- SLIDES 5-8: ALTERNATING SPLIT UI SHOWCASE ---------------- */
+      .split-stage {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 40px 72px;
+        gap: 56px;
+      }
+
+      .split-stage.reverse {
+        flex-direction: row-reverse;
+      }
+
+      .phone-pedestal {
+        width: 410px;
+        height: 632px;
+        border-radius: 28px;
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(219, 241, 246, 0.92) 100%);
+        border: 2px solid #ffffff;
+        box-shadow: 0 22px 48px rgba(15, 41, 66, 0.13);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .phone-pedestal img {
+        height: 586px;
+        width: auto;
+        border-radius: 28px;
+        filter: drop-shadow(0 14px 26px rgba(11, 56, 78, 0.22));
+      }
+
+      .ui-explain-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .screen-step-badge {
+        align-self: flex-start;
+        background: #0f2942;
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 5px 15px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ui-explain-title {
+        margin: 12px 0 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 38px;
+        font-weight: 800;
+        color: var(--navy);
+        line-height: 1.12;
+      }
+
+      .matrix-pill-banner {
+        margin-top: 10px;
+        align-self: flex-start;
+        background: #fef0cc;
+        border: 1px solid #f2d282;
+        color: #8a5607;
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .feature-list {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .feature-box {
+        background: rgba(255, 255, 255, 0.95);
+        border: 1.5px solid #cde7ee;
+        border-top: 4px solid #0b6e7d;
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: 0 8px 20px rgba(15, 41, 66, 0.06);
+      }
+
+      .feature-box.alt {
+        border-top-color: #1896a6;
+      }
+
+      .feature-num {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        color: #0b6e7d;
+        letter-spacing: 0.04em;
+      }
+
+      .feature-box h4 {
+        margin: 4px 0 6px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 15.5px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+
+      .feature-box p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.48;
+        color: var(--muted);
+      }
+
+      /* ---------------- SLIDE 9: THANK YOU (DARK ANGKOR FINALE) ---------------- */
+      .thanks-center {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 36px;
+      }
+
+      .thanks-lotus {
+        width: 92px;
+        margin-bottom: 12px;
+      }
+
+      .thanks-title {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 82px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        line-height: 1.02;
+      }
+
+      .thanks-pill {
+        margin-top: 24px;
+        background: linear-gradient(90deg, #e7b84d, #f5cf76);
+        color: #0f2942;
+        border-radius: 999px;
+        padding: 14px 48px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      }
+
+      .thanks-credit {
+        margin-top: 28px;
+        font-size: 15px;
+        font-weight: 600;
+        color: rgba(234, 246, 249, 0.8);
+      }
+
+      @page {
+        size: 13.3333in 7.5in;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          background: #ffffff;
+        }
+        .presenter-bar {
+          display: none !important;
+        }
+        .deck {
+          display: block;
+          padding: 0;
+          gap: 0;
+        }
+        .slide {
+          box-shadow: none;
+          border-radius: 0;
+          page-break-after: always;
+          break-after: page;
+        }
+        .slide:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="presenter-bar">
+      <div class="brand">Khmer Focus — Custom UX/UI Presentation (Rachhy)</div>
+      <div class="controls">
+        <span id="slideCounter">Slide 1 / 9</span>
+        <button type="button" onclick="scrollToSlide(-1)">← Prev</button>
+        <button type="button" onclick="scrollToSlide(1)">Next →</button>
+        <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <main class="deck">
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide slide-dark" data-slide="1">
+       
+        <div class="slide-inner">
+          <div class="cover-top-bar">
+            <img src="./assets/rupp_crest.png" alt="RUPP" style="width: 48px; height: 48px" />
+            <img src="./assets/fe_logo.png" alt="FE ITE" style="width: 46px; height: 42px" />
+            <div class="cover-uni">
+              <h2>ROYAL UNIVERSITY OF PHNOM PENH</h2>
+              <p>Information Technology Engineering</p>
+            </div>
+          </div>
+
+          <div class="cover-left">
+            <div class="cover-kicker">UX Prioritization Matrix → Mobile UI</div>
+            <h1 class="cover-title">KHMER <span>FOCUS</span></h1>
+            <p class="cover-sub">
+              A Khmer-inspired productivity &amp; Pomodoro focus app designed directly from our lesson's Performance vs. Difficulty matrix.
+            </p>
+            <div class="cover-lecturer">LECTURE : KEOVIXHEAR OUK</div>
+          </div>
+
+          <div class="cover-meta">
+            <div class="meta-card">
+              <div class="lbl">Presented By</div>
+              <div class="val">RACHHY</div>
+            </div>
+            <div class="meta-card">
+              <div class="lbl">Course</div>
+              <div class="val">UX / UI DESIGN</div>
+            </div>
+          </div>
+
+          <div class="cover-right-panel">
+            <div class="panel-head">
+              <span class="panel-title-chip">4-Screen Mobile Prototype</span>
+              <span class="panel-lang">EN / ខ្មែរ</span>
+            </div>
+            <div class="panel-img-wrap">
+              <img src="./assets/showcase_all4.png" alt="Khmer Focus 4-Screen UI" />
+            </div>
+            <div class="panel-tags">
+              <div class="panel-tag">Reduce Unnecessary Tasks</div>
+              <div class="panel-tag">Divide Into Smaller Steps</div>
+              <div class="panel-tag">Silence Notifications</div>
+              <div class="panel-tag">Steady Weekly Progress</div>
+            </div>
+          </div>
+          <span class="slide-num">01 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: CONTENT ==================== -->
+      <section class="slide" data-slide="2">
+        
+        <img class="decor-lotus-bl" src="./assets/lotus_corner.png" alt="" />
+        <img class="decor-lotus-br" src="./assets/lotus_corner_flip.png" alt="" />
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="section-kicker">Presentation Outline</span>
+            <h1 class="page-title">Content</h1>
+            <img class="kbach-center" src="./assets/kbach_divider.png" alt="" />
+          </div>
+
+          <div class="agenda-grid">
+            <div class="agenda-card">
+              <div>
+                <div class="agenda-num">01</div>
+                <h3>Introduction</h3>
+                <p>Understanding why students and teams get overwhelmed when handling many tasks, and the 4 core habits needed to stay focused.</p>
+              </div>
+              <span class="agenda-pill">Problem &amp; Core Strategy</span>
+            </div>
+
+            <div class="agenda-card accent-gold">
+              <div>
+                <div class="agenda-num">02</div>
+                <h3>UX Matrix</h3>
+                <p>Mapping our lesson's <strong>Effect / Performance vs. Difficulty</strong> matrix (Section 24) directly into concrete UI features.</p>
+              </div>
+              <span class="agenda-pill">Research → Design Decisions</span>
+            </div>
+
+            <div class="agenda-card accent-cyan">
+              <div>
+                <div class="agenda-num">03</div>
+                <h3>Explain UI</h3>
+                <p>Walkthrough of the 4 Khmer Focus mobile screens: Home Dashboard, Add Task, Focus Session, and Weekly Progress.</p>
+              </div>
+              <span class="agenda-pill">4 Screens Walkthrough</span>
+            </div>
+          </div>
+          <span class="slide-num">02 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: INTRODUCTION ==================== -->
+      <section class="slide" data-slide="3">
+        <img class="decor-lotus-bl" src="./assets/lotus_corner.png" alt="" />
+        <img class="decor-lotus-tr" src="./assets/lotus_corner.png" alt="" />
+        <div class="slide-inner">
+          <div class="header-block" style="padding-top: 34px">
+            <span class="section-kicker">01 · Introduction</span>
+            <h1 class="page-title" style="font-size: 36px">When we have a lot of work, what should we do?</h1>
+            <img class="kbach-center" src="./assets/kbach_divider.png" alt="" />
+          </div>
+
+          <div class="intro-grid">
+            <div class="intro-left">
+              <div class="strategy-card">
+                <div class="strategy-icon">1</div>
+                <div>
+                  <h4>Turn off phone notifications</h4>
+                  <p>Enter a calm, distraction-free Pomodoro or Deep Focus timer session.</p>
+                </div>
+              </div>
+
+              <div class="strategy-card">
+                <div class="strategy-icon">2</div>
+                <div>
+                  <h4>Divide tasks into smaller steps</h4>
+                  <p>Break big assignments into individual scheduled tasks with dates, times, and notes.</p>
+                </div>
+              </div>
+
+              <div class="strategy-card">
+                <div class="strategy-icon">3</div>
+                <div>
+                  <h4>Reduce unnecessary tasks</h4>
+                  <p>Filter Today's Plan by High, Medium, and Low priority and clear out clutter.</p>
+                </div>
+              </div>
+
+              <div class="strategy-card">
+                <div class="strategy-icon">4</div>
+                <div>
+                  <h4>Avoid doing every hard part on day one</h4>
+                  <p>Pace harder work across the week and track sustainable progress daily.</p>
+                </div>
+              </div>
+
+              <a class="cta-link-btn" href="../frontend/dist/index.html" target="_blank">
+                Open Khmer Focus Interactive UI →
+              </a>
+            </div>
+
+            <div class="intro-right-card">
+              <img src="./assets/showcase_all4.png" alt="Khmer Focus 4-Screen Flow" />
+              <div class="flow-strip">
+                <div class="flow-step">1. Home<small>Reduce Clutter</small></div>
+                <div class="flow-step">2. Add<small>Smaller Steps</small></div>
+                <div class="flow-step">3. Focus<small>No Alerts</small></div>
+                <div class="flow-step">4. Progress<small>Steady Pace</small></div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-num">03 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: UX MATRIX ==================== -->
+      <section class="slide" data-slide="4">
+        <img class="decor-lotus-bl" src="./assets/lotus_corner.png" alt="" />
+        <img class="decor-lotus-br" src="./assets/lotus_corner_flip.png" alt="" />
+        <div class="slide-inner">
+          <div class="header-block" style="padding-top: 28px">
+            <span class="section-kicker">02 · Lesson Research to UI</span>
+            <h1 class="page-title" style="font-size: 35px">UX Matrix : Effect / Performance vs. Difficulty</h1>
+            <p class="page-sub">Translating our classroom Section 24 matrix directly into Khmer Focus features</p>
+          </div>
+
+          <div class="matrix-grid">
+            <div class="matrix-frame">
+              <img src="./assets/ux_matrix.jpg" alt="Lesson UX Prioritization Matrix" />
+              <div class="matrix-caption">Lesson Matrix (Section 24) — 4 Quadrants &amp; 4 Key Productivity Ideas</div>
+            </div>
+
+            <div class="matrix-cards">
+              <div class="mx-card q-donow">
+                <span class="mx-tag">Do Now · High Performance</span>
+                <h4>Turn off phone notification</h4>
+                <p>Mapped to the <strong>Focus Session Screen</strong>: circular timer ring, Pomodoro presets, and optional soft chime.</p>
+              </div>
+
+              <div class="mx-card q-future">
+                <span class="mx-tag">High Performance · Plan &amp; Split</span>
+                <h4>Divide task into smaller step</h4>
+                <p>Mapped to the <strong>Add Task Screen</strong>: split large goals into scheduled tasks with priority &amp; notes.</p>
+              </div>
+
+              <div class="mx-card q-survival">
+                <span class="mx-tag">Focus &amp; Simplicity</span>
+                <h4>Reduce unnecessary tasks</h4>
+                <p>Mapped to the <strong>Home Dashboard</strong>: top 3 tasks in Today's Plan with priority badges and quick Delete.</p>
+              </div>
+
+              <div class="mx-card q-avoid">
+                <span class="mx-tag">Avoid Overload · Hard To Do</span>
+                <h4>Doing every hard part on the first day</h4>
+                <p>Solved via dated scheduling and the <strong>Progress Screen</strong> weekly chart to pace work sustainably.</p>
+              </div>
+            </div>
+          </div>
+          <span class="slide-num">04 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: SCREEN 1 HOME (PHONE LEFT) ==================== -->
+      <section class="slide" data-slide="5">
+        <img class="decor-lotus-br" src="./assets/lotus_corner_flip.png" alt="" />
+        <div class="slide-inner">
+          <div class="split-stage">
+            <div class="phone-pedestal">
+              <img src="./assets/screen_home.png" alt="Home Dashboard Screen" />
+            </div>
+
+            <div class="ui-explain-col">
+              <span class="screen-step-badge">Screen 01 · Explain UI</span>
+              <h1 class="ui-explain-title">Home Dashboard</h1>
+              <div class="matrix-pill-banner">
+                From Matrix: "Reduce unnecessary tasks" &amp; prioritize what matters today
+              </div>
+
+              <div class="feature-list">
+                <div class="feature-box">
+                  <div class="feature-num">01 / HEADER &amp; REMINDERS</div>
+                  <h4>Angkor Mist &amp; Bell</h4>
+                  <p>Calm Khmer-inspired greeting with a reminder popover for upcoming study blocks.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">02 / PROGRESS SUMMARY</div>
+                  <h4>Live Completion Bar</h4>
+                  <p>Shows finished task count and percentage so small wins stay visible.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">03 / TODAY'S PLAN</div>
+                  <h4>Priority &amp; Clutter Control</h4>
+                  <p>Shows top 3 tasks with High/Medium/Low badges and quick Delete for unneeded items.</p>
+                </div>
+                <div class="feature-box">
+                  <div class="feature-num">04 / PRIMARY ACTION</div>
+                  <h4>"Focus on top task"</h4>
+                  <p>One tap jumps straight into the Focus timer with the highest-priority task selected.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-num">05 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: SCREEN 2 ADD TASK (PHONE RIGHT) ==================== -->
+      <section class="slide" data-slide="6">
+        <img class="decor-lotus-bl" src="./assets/lotus_corner.png" alt="" />
+        <div class="slide-inner">
+          <div class="split-stage reverse">
+            <div class="phone-pedestal">
+              <img src="./assets/screen_add.png" alt="Add Task Screen" />
+            </div>
+
+            <div class="ui-explain-col">
+              <span class="screen-step-badge">Screen 02 · Explain UI</span>
+              <h1 class="ui-explain-title">Add Task Screen</h1>
+              <div class="matrix-pill-banner">
+                From Matrix: "Divide task into smaller step" &amp; schedule across days
+              </div>
+
+              <div class="feature-list">
+                <div class="feature-box">
+                  <div class="feature-num">01 / VISUAL GUIDANCE</div>
+                  <h4>Clipboard Hero Art</h4>
+                  <p>Friendly vector clipboard illustration keeps planning calm and approachable.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">02 / TASK INPUT</div>
+                  <h4>Clear Step Naming</h4>
+                  <p>Breaks big projects into focused single steps with inline empty-input validation.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">03 / URGENCY TAGS</div>
+                  <h4>Low / Medium / High</h4>
+                  <p>Interactive priority chips ensure urgent items stand out without crowding the day.</p>
+                </div>
+                <div class="feature-box">
+                  <div class="feature-num">04 / SCHEDULE &amp; NOTES</div>
+                  <h4>Date, Time &amp; Notes</h4>
+                  <p>Spreads hard tasks across dates instead of forcing every hard part on day one.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-num">06 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: SCREEN 3 FOCUS (PHONE LEFT) ==================== -->
+      <section class="slide" data-slide="7">
+        <img class="decor-lotus-br" src="./assets/lotus_corner_flip.png" alt="" />
+        <div class="slide-inner">
+          <div class="split-stage">
+            <div class="phone-pedestal">
+              <img src="./assets/screen_focus.png" alt="Focus Session Screen" />
+            </div>
+
+            <div class="ui-explain-col">
+              <span class="screen-step-badge">Screen 03 · Explain UI</span>
+              <h1 class="ui-explain-title">Focus Session</h1>
+              <div class="matrix-pill-banner">
+                From Matrix: "Turn off phone notification" ("Do now" — High Performance)
+              </div>
+
+              <div class="feature-list">
+                <div class="feature-box">
+                  <div class="feature-num">01 / TIMER RING</div>
+                  <h4>196px Lotus Ring</h4>
+                  <p>Smooth SVG arc with Khmer lotus emblem keeps eyes locked on one calm countdown.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">02 / FOCUS PRESETS</div>
+                  <h4>Pomodoro / Deep / Break</h4>
+                  <p>Choose 25m Pomodoro, 45m Deep Focus, or 5m Short Break directly inside the ring.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">03 / SILENT ENVIRONMENT</div>
+                  <h4>Active Task &amp; Chime</h4>
+                  <p>Replaces noisy phone alerts with single-task lock and an optional gentle 528Hz chime.</p>
+                </div>
+                <div class="feature-box">
+                  <div class="feature-num">04 / SESSION CONTROLS</div>
+                  <h4>Pause &amp; End Session</h4>
+                  <p>Encouraging tip card above clear buttons that log earned focus minutes to Progress.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-num">07 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: SCREEN 4 PROGRESS (PHONE RIGHT) ==================== -->
+      <section class="slide" data-slide="8">
+        <img class="decor-lotus-bl" src="./assets/lotus_corner.png" alt="" />
+        <div class="slide-inner">
+          <div class="split-stage reverse">
+            <div class="phone-pedestal">
+              <img src="./assets/screen_progress.png" alt="Your Progress Screen" />
+            </div>
+
+            <div class="ui-explain-col">
+              <span class="screen-step-badge">Screen 04 · Explain UI</span>
+              <h1 class="ui-explain-title">Your Progress</h1>
+              <div class="matrix-pill-banner">
+                From Matrix: Track performance &amp; avoid doing every hard part on day one
+              </div>
+
+              <div class="feature-list">
+                <div class="feature-box">
+                  <div class="feature-num">01 / ACHIEVEMENTS</div>
+                  <h4>Trophy &amp; Donut Ring</h4>
+                  <p>Highlights lifetime completed tasks next to an instant completion-rate ring.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">02 / WEEKLY FILTER</div>
+                  <h4>This Week vs. Last Week</h4>
+                  <p>Dropdown toggle lets users compare steady weekly effort rather than day-1 cramming.</p>
+                </div>
+                <div class="feature-box alt">
+                  <div class="feature-num">03 / ANALYTICS CHART</div>
+                  <h4>7-Day Focus Bars</h4>
+                  <p>Mon–Sun focus minute bars highlight peak study days in deep Angkor Teal.</p>
+                </div>
+                <div class="feature-box">
+                  <div class="feature-num">04 / HISTORY LOG</div>
+                  <h4>Recent Activity Feed</h4>
+                  <p>Chronological record of completed tasks and logged focus sessions.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-num">08 / 09</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: THANK YOU ==================== -->
+      <section class="slide slide-dark" data-slide="9">
+       
+        <div class="slide-inner">
+          <div class="thanks-center">
+            
+            <h1 class="thanks-title">THANK YOU</h1>
+            <div class="thanks-pill">For Your Attention</div>
+            <div class="thanks-credit">
+              Presented by Rachhy · Royal University of Phnom Penh (ITE) · Course: UX/UI · Lecture: Keovixhear Ouk
+            </div>
+          </div>
+          <span class="slide-num">09 / 09</span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      let current = 0;
+
+      function updateCounter() {
+        document.getElementById('slideCounter').textContent = `Slide ${current + 1} / ${slides.length}`;
+      }
+
+      function scrollToSlide(delta) {
+        current = Math.max(0, Math.min(slides.length - 1, current + delta));
+        slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        updateCounter();
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          scrollToSlide(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          scrollToSlide(-1);
+        }
+      });
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              current = Number(entry.target.dataset.slide) - 1;
+              updateCounter();
+            }
+          }
+        },
+        { threshold: 0.6 }
+      );
+      slides.forEach((s) => obs.observe(s));
+    </script>
+  </body>
+</html>
